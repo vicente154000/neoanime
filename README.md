@@ -5,9 +5,9 @@
 - **Título del proyecto/web:**
 - **URL de la web:**
 - **Nombre del equipo:**
-- **Miembro del equipo 1:** [_Apellido1 Apellido2 Nombre_]
-- **Miembro del equipo 3:** [_Apellido1 Apellido2 Nombre_]
-- **Miembro del equipo 3:** [_Apellido1 Apellido2 Nombre_]
+- **Miembro del equipo 1:** [_Vicente Obeso Mario_]
+- **Miembro del equipo 3:** [_Reimondez Blanco Rafael_]
+- **Miembro del equipo 3:** [_Rodriguez Hidalgo Junior Alberto_]
 
 ## Fechas relevantes:
 - **Presentación/demo** en el aula (10min/grupo): 14 de mayo
