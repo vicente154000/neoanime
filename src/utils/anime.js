@@ -1,13 +1,22 @@
-// TODO: Implementar utilidades de formateo
+// Funciones de utilidad para el manejo de datos de anime.
 
 export function tituloAnime(anime) {
-  return anime?.title || 'Anime'
+    return anime?.title ?? anime?.title_english ?? anime?.title_japanese ?? "Anime";
 }
-
+  
 export function posterAnime(anime) {
-  return ''
+    const imagenes = anime?.images;
+    return (
+      imagenes?.webp?.large_image_url ||
+      imagenes?.jpg?.large_image_url ||
+      imagenes?.webp?.image_url ||
+      imagenes?.jpg?.image_url ||
+      ""
+    );
 }
-
+  
 export function unirGeneros(anime) {
-  return ''
+    const generos = anime?.genres ?? [];
+    return generos.map((g) => g.name).filter(Boolean).join(", ");
 }
+  

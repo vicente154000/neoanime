@@ -1,7 +1,39 @@
 const URL_BASE_JIKAN = 'https://api.jikan.moe/v4'
-const LIMITE = 25
 
-// TODO: Implementar funciones de API
+function construirUrl(ruta, parametros) {
+  const url = new URL(`${URL_BASE_JIKAN}${ruta}`);
+  if (parametros) {
+    for (const [clave, valor] of Object.entries(parametros)) {
+      if (valor === undefined || valor === null || valor === "") continue;
+      url.searchParams.set(clave, String(valor));
+    }
+  }
+  return url;
+}
+
+async function obtenerJikan(ruta, { params: parametros, signal: senal } = {}) {
+  const url = construirUrl(ruta, parametros);
+  const respuesta = await fetch(url, {
+    method: "GET",
+    headers: { Accept: "application/json" },
+    signal: senal, // Esto va a servir mas adelante para cancelar la peticion asincrona si se desmonta el componente.
+  });
+
+  if (!respuesta.ok) {
+    let detalles = "";
+    try {
+      detalles = await respuesta.text();
+    } catch {
+      // ignorar
+    }
+    throw new Error(
+      `Jikan error ${respuesta.status} ${respuesta.statusText}${detalles ? ` - ${detalles}` : ""}`
+    );
+  }
+
+  return respuesta.json();
+}
+
 
 export async function obtenerTopAnime(opciones = {}) {
   // TODO
