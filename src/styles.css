@@ -1,2 +1,159 @@
 /* TODO: Estilos globales del proyecto */
 /* Variables CSS, layout, componentes, responsive */
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;700&display=swap");
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Figma-ish tokens */
+  --bg: #131313;
+  --surface: #1b1b1b;
+  --surface2: #2a2a2a;
+  --text: #e2e2e2;
+  --muted: rgba(233, 188, 182, 0.6);
+  --muted-strong: #e9bcb6;
+  --accent: #e50914;
+  --border: rgba(255, 255, 255, 0.05);
+  --border-soft: rgba(94, 63, 59, 0.3);
+
+  --radius-lg: 8px;
+  --radius: 4px;
+  --radius-sm: 2px;
+
+  /* Responsive layout */
+  --frame-max: 430px;
+  --gutter: clamp(16px, 6vw, 24px);
+  --nav-h: 80px;
+  --topbar-h: 64px;
+}
+
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell,
+    "Noto Sans", Helvetica, Arial;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+/* App shell (responsive mobile-first) */
+.appShell {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  background: #0e0e0e;
+}
+.appFrame {
+  width: 100%;
+  max-width: var(--frame-max);
+  min-height: 100vh;
+  background: var(--bg);
+  position: relative;
+}
+.topBar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--gutter);
+  backdrop-filter: blur(12px);
+  background: rgba(0, 0, 0, 0.8);
+  border-bottom: 1px solid var(--border);
+}
+.topBrandMark {
+  width: 20px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Manrope, Inter, system-ui;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.topBrandText {
+  font-family: Manrope, Inter, system-ui;
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -1.2px;
+  color: #dc2626;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.topAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  color: var(--text);
+}
+.appContent {
+  padding: calc(96px - var(--topbar-h)) var(--gutter) calc(144px) var(--gutter);
+  max-width: 100%;
+}
+/* Pevenir overflows horizontales para moviles pequeños */
+.appContent,
+.appContent * {
+  min-width: 0;
+}
+
+bottomNav {
+  height: var(--nav-h);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  gap: 6px;
+  padding: 12px var(--gutter);
+  backdrop-filter: blur(20px);
+  background: rgba(19, 19, 19, 0.9);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -4px 10px rgba(229, 9, 20, 0.05);
+}
+
+.bottomNavItem {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #6b7280;
+  min-width: 0;
+}
+
+.bottomNavItem[aria-current="page"] {
+  color: #ffffff;
+}
+
+.bottomNavWrap {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--frame-max);
+  z-index: 50;
+}
+.pagination {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.detallesPage {
+  display: grid;
+  gap: 16px;
+}
