@@ -1,60 +1,68 @@
-const URL_BASE_JIKAN = 'https://api.jikan.moe/v4'
+const BASE_URL = 'https://api.jikan.moe/v4'
 
-function construirUrl(ruta, parametros) {
-  const url = new URL(`${URL_BASE_JIKAN}${ruta}`);
-  if (parametros) {
-    for (const [clave, valor] of Object.entries(parametros)) {
-      if (valor === undefined || valor === null || valor === "") continue;
-      url.searchParams.set(clave, String(valor));
+function buildUrl(path, params) {
+  const url = new URL(`${BASE_URL}${path}`);
+  if (params) {
+    for (const [key, val] of Object.entries(params)) {
+      if (val === undefined || val === null || val === "") continue;
+      url.searchParams.set(key, String(val));
     }
   }
   return url;
 }
 
-async function obtenerJikan(ruta, { params: parametros, signal: senal } = {}) {
-  const url = construirUrl(ruta, parametros);
-  const respuesta = await fetch(url, {
+async function fetchJikan(path, { params, signal } = {}) {
+  const url = buildUrl(path, params);
+  const res = await fetch(url, {
     method: "GET",
     headers: { Accept: "application/json" },
-    signal: senal, // Esto va a servir mas adelante para cancelar la peticion asincrona si se desmonta el componente.
+    signal,
   });
 
-  if (!respuesta.ok) {
-    let detalles = "";
-    try {
-      detalles = await respuesta.text();
-    } catch {
-      // ignorar
-    }
-    throw new Error(
-      `Jikan error ${respuesta.status} ${respuesta.statusText}${detalles ? ` - ${detalles}` : ""}`
-    );
+  if (!res.ok) {
+    let body = "";
+    try { 
+      body = await res.text(); 
+    } catch { /* ignore */ }
+    throw new Error(`Jikan error ${res.status} ${res.statusText}${body ? ` - ${body}` : ""}`);
   }
 
-  return respuesta.json();
+  return res.json();
 }
 
-
-export async function obtenerTopAnime(opciones = {}) {
-  // TODO
+export async function obtenerTopAnime({ page = 1, limit = 12, signal } = {}) {
+  return fetchJikan("/top/anime", { params: { page, limit }, signal });
 }
 
-export async function obtenerTemporadaActual(opciones = {}) {
-  // TODO
+export async function obtenerTemporadaActual({ page = 1, limit = 12, signal } = {}) {
+  return fetchJikan("/seasons/now", { params: { page, limit }, signal });
 }
 
-export async function buscarAnime(opciones = {}) {
-  // TODO
+export async function obtenerAnimePorId({ id, signal } = {}) {
+  return fetchJikan(`/anime/${id}/full`, { signal });
 }
 
-export async function obtenerAnimePorId(opciones = {}) {
-  // TODO
+export async function obtenerPersonajesAnime({ id, signal } = {}) {
+  return fetchJikan(`/anime/${id}/characters`, { signal });
 }
 
-export async function obtenerPersonajesAnime(opciones = {}) {
-  // TODO
+export async function obtenerImagenesAnime({ id, signal } = {}) {
+  return fetchJikan(`/anime/${id}/pictures`, { signal });
 }
 
-export async function obtenerImagenesAnime(opciones = {}) {
-  // TODO
+export async function buscarAnime({
+  q, 
+  page = 1, 
+  limit = 12, 
+  type, 
+  status, 
+  rating,
+  order_by = "score", 
+  sort = "desc", 
+  signal,
+} = {}) {
+  return fetchJikan("/anime", {
+    params: { q, page, limit, type, status, rating, order_by, sort },
+    signal,
+  });
 }

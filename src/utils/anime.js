@@ -1,22 +1,19 @@
-// Funciones de utilidad para el manejo de datos de anime.
-
 export function tituloAnime(anime) {
-    return anime?.title ?? anime?.title_english ?? anime?.title_japanese ?? "Anime";
+  return anime?.title ?? anime?.title_english ?? anime?.title_japanese ?? "Anime";
 }
-  
+
 export function posterAnime(anime) {
-    const imagenes = anime?.images;
-    return (
-      imagenes?.webp?.large_image_url ||
-      imagenes?.jpg?.large_image_url ||
-      imagenes?.webp?.image_url ||
-      imagenes?.jpg?.image_url ||
-      ""
-    );
+  const imgs = anime?.images;
+  return (
+    imgs?.webp?.large_image_url ||
+    imgs?.jpg?.large_image_url ||
+    imgs?.webp?.image_url ||
+    imgs?.jpg?.image_url ||
+    ""
+  );
 }
-  
+
 export function unirGeneros(anime) {
-    const generos = anime?.genres ?? [];
-    return generos.map((g) => g.name).filter(Boolean).join(", ");
+  const genres = anime?.genres ?? [];
+  return genres.map((g) => g.name).filter(Boolean).join(", ");
 }
-  
