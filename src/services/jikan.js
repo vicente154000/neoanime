@@ -35,8 +35,10 @@ async function obtenerJikan(ruta, { params: parametros, signal: senal } = {}) {
 }
 
 
-export async function obtenerTopAnime(opciones = {}) {
-  // TODO
+export async function obtenerTopAnime({ page = 1, limit = 12, signal } = {}) {
+  // Construimos el objeto de parámetros internamente
+  const parametros = { page, limit };
+  return obtenerJikan('/top/anime', { params: parametros, signal });
 }
 
 export async function obtenerTemporadaActual(opciones = {}) {

@@ -157,3 +157,45 @@ bottomNav {
   display: grid;
   gap: 16px;
 }
+/* Cuadrícula para los animes en la Home */
+.gridDestacados {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 columnas en móvil */
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Estilo para los chips de géneros */
+.chipRow {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.chip {
+  background: var(--surface2);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  white-space: nowrap;
+  border: 1px solid var(--border);
+}
+
+/* Ajuste para el stack de secciones */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+
