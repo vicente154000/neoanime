@@ -200,6 +200,12 @@ bottomNav {
   border: 1px solid var(--border);
 }
 
+.chip:hover {
+  background: var(--surface);
+  cursor: pointer;
+}
+
+
 /* Ajuste para el stack de secciones */
 .stack {
   display: flex;
@@ -207,4 +213,38 @@ bottomNav {
   gap: 32px;
 }
 
+.animeCard {
+  display: block;
+  margin-bottom: 20px;
+  text-decoration: none;
+  color: #cccccc;
+  font-family: Manrope, Inter, system-ui;
+}
 
+.animeCardPoster {
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #2a2a2a;
+}
+
+.animeCardPoster img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.animeCardInfo h3 {
+  font-size: 1rem;
+  margin: 8px 0;
+}
+
+.animeCardInfo p {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.linkTiny{
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-decoration: none;
+}

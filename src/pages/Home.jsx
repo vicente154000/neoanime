@@ -47,7 +47,9 @@ export default function Home() {
 
         <div className="chipRow" aria-label="Categorías" style={{ marginTop: 24 }}>
           {['Action', 'Adventure', 'Comedy', 'Drama'].map(genre => (
-            <span key={genre} className="chip">{genre}</span>
+            <span key={genre} className="chip" onClick={() => navigate(`/anime?genre=${genre.toLowerCase()}`)} role="button">
+              {genre}
+            </span>
           ))}
         </div>
       </section>
@@ -75,7 +77,7 @@ export default function Home() {
             EXPLORAR TODO
           </Link>
         </div>
-
+        {status === "loading" && <p>Cargando destacados...</p>}
         {status === "success" && (
           <div className="gridDestacados">
             {data?.data?.slice(6, 12).map((anime) => (
