@@ -119,12 +119,11 @@ body {
   min-width: 0;
 }
 
-bottomNav {
+.bottomNav {
   height: var(--nav-h);
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: space-around;
   padding: 12px var(--gutter);
   backdrop-filter: blur(20px);
   background: rgba(19, 19, 19, 0.9);
@@ -133,15 +132,25 @@ bottomNav {
 }
 
 .bottomNavItem {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 0;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
   color: #6b7280;
+  text-decoration: none;
   min-width: 0;
+}
+
+.bottomNavItem svg {
+  width: 24px;
+  height: 24px;
+  display: block;
 }
 
 .bottomNavItem[aria-current="page"] {
@@ -200,11 +209,273 @@ bottomNav {
   border: 1px solid var(--border);
 }
 
+.chip:hover {
+  background: var(--surface);
+  cursor: pointer;
+}
+
+
 /* Ajuste para el stack de secciones */
 .stack {
   display: flex;
   flex-direction: column;
   gap: 32px;
+}
+
+.animeCard {
+  display: block;
+  margin-bottom: 20px;
+  text-decoration: none;
+  color: #cccccc;
+  font-family: Manrope, Inter, system-ui;
+}
+
+.animeCardPoster {
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #2a2a2a;
+}
+
+.animeCardPoster img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.animeCardInfo h3 {
+  font-size: 1rem;
+  margin: 8px 0;
+}
+
+.animeCardInfo p {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.linkTiny{
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+/* SECCION DETALLE */
+
+.pill {
+  border: 1px solid rgba(94, 63, 59, 0.3);
+  background: rgba(53, 53, 53, 0.3);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted-strong);
+  white-space: nowrap;
+}
+
+.rating {
+  color: #fbbf24;
+}
+
+.detail {
+  display: grid;
+  gap: 16px;
+}
+
+.detailTop {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.detailPoster {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.detailHero {
+  position: relative;
+  height: 500px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  isolation: isolate;
+}
+
+.detailHeroImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.detailHero:hover .detailHeroImg {
+  transform: scale(1.03);
+}
+
+.detailHeroOverlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgba(19, 19, 19, 0.92) 15%, rgba(19, 19, 19, 0.3) 60%, transparent 100%),
+    linear-gradient(to bottom, transparent 30%, rgba(19, 19, 19, 0.6) 60%, #131313 100%);
+  z-index: 1;
+}
+
+.detailHeroInner {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 0 var(--gutter) 56px;
+  display: grid;
+  gap: 12px;
+  z-index: 2;
+}
+
+.detailTitle {
+  margin: 0;
+  font-family: Manrope, Inter, system-ui;
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  overflow-wrap: anywhere;
+  color: #fff;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6);
+  position: relative;
+}
+
+.detailTitle::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 300px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+  box-shadow: 0 0 12px rgba(229, 9, 20, 0.5);
+}
+
+.detailSectionTitle {
+  font-family: Manrope, Inter, system-ui;
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  color: #fff;
+}
+
+.detailBackground {
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(238, 178, 170, 0.2);
+  margin: 8px 0 0;
+  font-style: italic;
+  border-left: 2px solid rgba(233, 188, 182, 0.12);
+  padding-left: 12px;
+}
+
+.badgeRed {
+  background: var(--accent);
+  border-radius: 2px;
+  padding: 2px 8px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #fff7f6;
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 8px;
+  align-items: center;
+}
+
+
+.heroActions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.gridCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.characterCard {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.characterImg {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+}
+
+.characterInfo {
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.characterName {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+  display: -webkit-box; 
+  -webkit-line-clamp: 2; /* webkit es un prefijo de navegador, se utiliza para que los motores de renderizado basados en WebKit reconozcan propiedades */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.characterRole {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.galleryImg {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius);
+  display: block;
+}
+
+@media (min-width: 520px) {
+  .gridCards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .galleryGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 /* Componentes base prototipado Figma (botones, contenedores, paneles) */
