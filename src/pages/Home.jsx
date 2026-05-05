@@ -1,14 +1,29 @@
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useAsync } from "../hooks/useAsync";
+import { obtenerTopAnime } from "../services/jikan";
+import AnimeCard from "../components/AnimeCard";
 
 export default function Home() {
-  // TODO: Página de inicio con trending, featured, géneros
+  const navigate = useNavigate();
+  const [query, setQuery] = useState("");
+
+  // Obtenemos los animes destacados (Trending/Top)
+  const { data, status } = useAsync(() => obtenerTopAnime({ limit: 12}));
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    if (query.trim()) {
+      navigate(`/anime?q=${encodeURIComponent(query)}`);
+    }
+  };
+
   return (
     <div className="stack">
       <section aria-label="Buscador">
-        <div className="searchInputWrap">
+        <form onSubmit={handleSearch} className="searchInputWrap">
           <span className="searchIcon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
-              {/* Diseño de logo con SVG*/} 
               <path
                 d="M10.5 18.5a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z"
                 stroke="currentColor"
@@ -25,12 +40,15 @@ export default function Home() {
           <input
             className="searchInput"
             placeholder="Search titles, characters, or studios..."
-            
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
           />
-        </div>
+        </form>
 
         <div className="chipRow" aria-label="Categorías" style={{ marginTop: 24 }}>
-          
+          {['Action', 'Adventure', 'Comedy', 'Drama'].map(genre => (
+            <span key={genre} className="chip">{genre}</span>
+          ))}
         </div>
       </section>
 
@@ -39,6 +57,15 @@ export default function Home() {
           <span className="sectionTitleBar" aria-hidden="true" />
           <span className="sectionTitleText">TENDENCIAS ACTUALES</span>
         </div>
+        
+        {status === "loading" && <p>Cargando tendencias...</p>}
+        {status === "success" && (
+          <div className="gridDestacados">
+            {data?.data?.slice(0, 6).map((anime) => (
+              <AnimeCard key={anime.mal_id} anime={anime} />
+            ))}
+          </div>
+        )}
       </section>
 
       <section aria-label="Featured titles">
@@ -48,13 +75,22 @@ export default function Home() {
             EXPLORAR TODO
           </Link>
         </div>
+
+        {status === "success" && (
+          <div className="gridDestacados">
+            {data?.data?.slice(6, 12).map((anime) => (
+              <AnimeCard key={anime.mal_id} anime={anime} />
+            ))}
+          </div>
+        )}
       </section>
 
       <section aria-label="Discover by genre">
         <div className="sectionTitleText">DESCUBRIR POR GENERO</div>
-        
+        <div className="genreGrid">
+          {/* Espacio para futuros componentes de género */}
+        </div>
       </section>
-
     </div>
-  )
+  );
 }
