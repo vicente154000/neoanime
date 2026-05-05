@@ -36,18 +36,107 @@ export default function Detalles() {
   const episodes = anime.episodes ?? "—";
   const status = anime.status ?? "—";
   const rating = anime.rating ?? "—";
-  const trailer = anime.trailer?.url;
 
   const characters = result.data?.chars?.data ?? [];
   const pictures = result.data?.pics?.data ?? [];
 
   return (
-    <div>
-      <Link to="/anime">Volver</Link>
-      <h2>{title}</h2>
-      {poster && <img src={poster} alt={title} style={{ maxWidth: 200 }} />}
-      <p>{anime.synopsis || "Sin sinopsis disponible."}</p>
-      <p>⭐ {anime.score ?? "—"} | {anime.episodes ?? "—"} episodios | {genres || "Sin género"}</p>
+    <div className="stack">
+      { /* Seccion imagen y detalles  principales para el anime */ }
+      <section className="detailHero" aria-label={title}>
+        <img className="detailHeroImg" src={poster} alt="" />
+        <div className="detailHeroOverlay" aria-hidden="true" />
+
+        <div className="detailHeroInner">
+          <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
+            <span className="muted" style={{ fontSize: 12, letterSpacing: 1.2, textTransform: "uppercase" }}>
+              {(anime.type ?? "—").toString()} • {year} • {rating}
+            </span>
+          </div>
+
+          <h1 className="detailTitle">
+            {title}
+          </h1>
+
+          <div className="metaRow" style={{ fontSize: 14 }}>
+            <span className="pill">
+              <span className="rating">★</span> {score}
+            </span>
+            <span className="pill">{episodes} eps</span>
+            <span className="pill">{status}</span>
+            {genres ? <span className="pill">{genres}</span> : null}
+          </div>
+
+          <div className="heroActions">
+            <Link to="/anime" className="btn">
+              BACK
+            </Link>
+            {anime.url ? (
+              <a className="btn btnPrimary" href={anime.url} target="_blank" rel="noreferrer">
+                READ MORE
+              </a>
+            ) : null}
+          </div>
+        </div>
+      </section>
+
+      { /* Sinopsis */ }
+      <section className="panel" aria-label="Synopsis">
+        <div className="detailSectionTitle" style={{ marginBottom: 12 }}>
+          SINOPSIS
+        </div>
+        <p className="muted" style={{ margin: 0, lineHeight: 1.65 }}>
+          {anime.synopsis || "Sinopsis no disponible."}
+        </p>
+        {anime.background ? (
+          <p className="detailBackground">{anime.background}</p>
+        ) : null}
+      </section>
+
+      { /* Personajes */ }
+      {characters.length > 0 ? (
+        <section className="detailSection">
+          <h2 className="detailSectionTitle">PERSONAJES</h2>
+          <div className="gridCards">
+            {characters.slice(0, 12).map((char) => (
+              <article key={char.character?.mal_id ?? char.mal_id} className="characterCard">
+                <img
+                  className="characterImg"
+                  src={char.character?.images?.jpg?.image_url ?? char.images?.jpg?.image_url}
+                  alt={char.character?.name ?? char.name}
+                  loading="lazy"
+                />
+                <div className="characterInfo">
+                  <strong className="characterName">
+                    {char.character?.name ?? char.name}
+                  </strong>
+                  <span className="characterRole">
+                    {char.role ?? ""}
+                  </span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      { /* Galeria */ }
+      {pictures.length > 0 ? (
+        <section className="detailSection">
+          <h2 className="detailSectionTitle">GALERÍA</h2>
+          <div className="galleryGrid">
+            {pictures.slice(0, 12).map((pic, idx) => (
+              <img
+                key={pic.jpg?.image_url ?? idx}
+                className="galleryImg"
+                src={pic.jpg?.image_url ?? pic.image_url}
+                alt={`${title} ${idx + 1}`}
+                loading="lazy"
+              />
+            ))}
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }
