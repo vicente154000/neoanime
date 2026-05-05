@@ -9,7 +9,8 @@ export default function Home() {
   const [query, setQuery] = useState("");
 
   // Obtenemos los animes destacados (Trending/Top)
-  const { data, status } = useAsync(() => obtenerTopAnime({ limit: 12}));
+  const { status, data, error } = useAsync(({ signal }) => obtenerTopAnime({ limit: 12, signal }), ["top"]);  
+  const {statusGenres, data: dataGenres, error: errorGenres} = useAsync(({ signal }) => obtenerGeneros({ signal }), ["genres"]);
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -73,9 +74,9 @@ export default function Home() {
       <section aria-label="Featured titles">
         <div className="sectionRow">
           <div className="sectionTitleText">TITULOS DESTACADOS</div>
-          <Link className="linkTiny" to="/anime">
-            EXPLORAR TODO
-          </Link>
+            <Link className="linkTiny" to="/anime">
+              EXPLORAR TODO
+            </Link>
         </div>
         {status === "loading" && <p>Cargando destacados...</p>}
         {status === "success" && (
@@ -90,7 +91,11 @@ export default function Home() {
       <section aria-label="Discover by genre">
         <div className="sectionTitleText">DESCUBRIR POR GENERO</div>
         <div className="genreGrid">
-          {/* Espacio para futuros componentes de género */}
+          {statusGenres === "loading" && <p>Cargando géneros...</p>}
+          {statusGenres === "success" && (dataGenres?.data?.map((genre) => (
+            <Link key={genre.mal_id} to={`/anime?genre=${genre.name.toLowerCase()}`} className="genreCard">     
+            </Link>
+          )))}
         </div>
       </section>
     </div>
