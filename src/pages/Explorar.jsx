@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import {useNavigate } from "react-router-dom";
 import AnimeCard from "../components/AnimeCard.jsx";
 import Pagination from "../components/Pagination.jsx";
 import { useAsync } from "../hooks/useAsync.js";
@@ -13,6 +14,9 @@ function obtenerParam(parametrosUrl, clave, valorDefecto = "") {
 
 
 export default function Explorar() {
+
+  const navigate = useNavigate();
+  
   const [parametrosBusqueda, establecerParametrosBusqueda] = useSearchParams();
   const consulta = obtenerParam(parametrosBusqueda, "q", "");
   const tipo = obtenerParam(parametrosBusqueda, "type", "");
@@ -21,24 +25,15 @@ export default function Explorar() {
   const pagina = Number(obtenerParam(parametrosBusqueda, "page", "1")) || 1;
   
   // TODO: Página de búsqueda con filtros y resultados
-   function establecerPagina(siguientePagina) {
-    const siguientes = new URLSearchParams(parametrosBusqueda);
-    siguientes.set("page", String(siguientePagina));
-    establecerParametrosBusqueda(siguientes);
-  }
-  const resultado = useAsync(
-    ({ signal }) =>
-      buscarAnime({
-        q: consulta || undefined,
-        type: tipo || undefined,
-        status: estado || undefined,
-        rating: clasificacion || undefined,
-        page: pagina,
-        limit: LIMITE,
-        signal,
-      }),
-    deps,
-  );
+
+  const [borrador, setBorrador] = useState(() => ({
+    consulta,
+    tipo,
+    estado,
+    clasificacion,
+  }));
+
+
   function alEnviar(evento) {
     evento.preventDefault();
     const siguientes = new URLSearchParams();
@@ -140,47 +135,13 @@ export default function Explorar() {
               <button className="btn btnPrimary" type="submit">
                 Busqueda
               </button>
-              <NavLink className="btn" to="/anime">
+              <Link className="btn" to="/anime">
                 Restablecer
-              </NavLink>
+              </Link>
             </div>
           </div>
         </form>
       </section>
-
-      {resultado.status === "loading" && <p className="muted">Cargando resultados…</p>}
-      {resultado.status === "error" && (
-        <p className="error">Ha ocurrido un error cargando resultados.</p>
-      )}
-
-      {resultado.status === "success" && (
-        <>
-          {!resultado.data?.data?.length ? (
-            <p className="muted">No hay resultados con estos filtros.</p>
-          ) : (
-            <div className="gridCards" style={{ marginTop: 14 }}>
-              {resultado.data.data.map((anime) => (
-                <AnimeCard key={anime.mal_id} anime={anime} />
-              ))}
-            </div>
-          )}
-
-          <div className="toolbar">
-            <Pagination
-              pagina={pagina}
-              tieneAnterior={tieneAnterior}
-              tieneSiguiente={tieneSiguiente}
-              alAnterior={() => establecerPagina(pagina - 1)}
-              alSiguiente={() => establecerPagina(pagina + 1)}
-            />
-            <span className="muted">
-              {paginacion?.items?.total
-                ? `Total aprox: ${paginacion.items.total}`
-                : "Total no disponible"}
-            </span>
-          </div>
-        </>
-      )}
     </div>
   )
 }
