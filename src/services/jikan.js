@@ -60,3 +60,7 @@ export async function obtenerPersonajesAnime(opciones = {}) {
 export async function obtenerImagenesAnime(opciones = {}) {
   // TODO
 }
+
+export async function obtenerGeneros(opciones = {}) {
+  return obtenerJikan('/genres/anime', { params: opciones });
+}
