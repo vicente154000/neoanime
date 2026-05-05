@@ -9,7 +9,7 @@ export default function Home() {
   const [query, setQuery] = useState("");
 
   // Obtenemos los animes destacados (Trending/Top)
-  const { data, status } = useAsync(() => obtenerTopAnime({ limit: 6 }));
+  const { data, status } = useAsync(() => obtenerTopAnime({ limit: 12}));
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -78,7 +78,7 @@ export default function Home() {
 
         {status === "success" && (
           <div className="gridDestacados">
-            {data?.data?.slice(3, 6).map((anime) => (
+            {data?.data?.slice(6, 12).map((anime) => (
               <AnimeCard key={anime.mal_id} anime={anime} />
             ))}
           </div>
