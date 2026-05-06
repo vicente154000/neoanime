@@ -42,13 +42,12 @@ export default function Home() {
           <Link 
             to={`/anime/${mainAnimeData.mal_id}`} 
             className="mainAnime"
-            /* Aplicamos la imagen dinámica directamente en el estilo inline */
             style={{ 
               backgroundImage: `url(${mainAnimeData.images?.webp?.large_image_url || mainAnimeData.images?.jpg?.large_image_url})` 
             }}
           >
             <div className="mainAnimeOverlay">
-              <div className="mainAnimeBadge">MÁS POPULAR</div>
+              <div className="mainAnimeBadge"><h1>MÁS POPULAR</h1></div>
               <h2 className="mainAnimeTitle">{mainAnimeData.title}</h2>
               <p className="mainAnimeMeta">
                 {mainAnimeData.type} • {mainAnimeData.score || 'N/A'} ⭐ • {mainAnimeData.episodes || '?'} EPS

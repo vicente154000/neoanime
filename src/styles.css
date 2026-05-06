@@ -94,7 +94,7 @@ body {
   font-size: 24px;
   line-height: 32px;
   letter-spacing: -1.2px;
-  color: #dc2626;
+  color: #ff000d;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -142,7 +142,7 @@ body {
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #6b7280;
+  color: #9ca8c0;
   text-decoration: none;
   min-width: 0;
 }
@@ -352,13 +352,13 @@ body {
 }
 
 .animeCardInfo p {
-  color: var(--muted);
+  color: rgb(255 252 252 / 60%);
   font-size: 0.8rem;
 }
 
 .linkTiny{
   font-size: 0.8rem;
-  color: var(--muted);
+  color: rgb(255 252 252 / 60%);
   text-decoration: none;
 }
 
