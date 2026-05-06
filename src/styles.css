@@ -489,10 +489,12 @@ body {
   cursor: pointer;
   font-size: 14px;
   font-weight: 700;
+  font-family: inherit;
   text-transform: uppercase;
   letter-spacing: 0.4px;
   max-width: 100%;
   white-space: normal;
+  text-decoration: none;
 }
 
 .btn:hover {
