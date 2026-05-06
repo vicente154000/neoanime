@@ -67,6 +67,6 @@ export async function buscarAnime({
   });
 }
 
-export async function obtenerGeneros(opciones = {}) {
-  return obtenerJikan('/genres/anime', { params: opciones });
+export async function obtenerGeneros(opciones = {}, signal) {
+  return fetchJikan('/genres/anime', {signal });
 }
