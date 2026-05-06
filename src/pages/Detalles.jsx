@@ -69,11 +69,11 @@ export default function Detalles() {
 
           <div className="heroActions">
             <Link to="/anime" className="btn">
-              BACK
+              Back
             </Link>
             {anime.url ? (
               <a className="btn btnPrimary" href={anime.url} target="_blank" rel="noreferrer">
-                READ MORE
+                Read More
               </a>
             ) : null}
           </div>
@@ -83,7 +83,7 @@ export default function Detalles() {
       { /* Sinopsis */ }
       <section className="panel" aria-label="Synopsis">
         <div className="detailSectionTitle" style={{ marginBottom: 12 }}>
-          SINOPSIS
+          Sinopsis
         </div>
         <p className="muted" style={{ margin: 0, lineHeight: 1.65 }}>
           {anime.synopsis || "Sinopsis no disponible."}
@@ -96,7 +96,7 @@ export default function Detalles() {
       { /* Personajes */ }
       {characters.length > 0 ? (
         <section className="detailSection">
-          <h2 className="detailSectionTitle">PERSONAJES</h2>
+          <h2 className="detailSectionTitle">Personajes</h2>
           <div className="gridCards">
             {characters.slice(0, 12).map((char) => (
               <article key={char.character?.mal_id ?? char.mal_id} className="characterCard">
@@ -123,7 +123,7 @@ export default function Detalles() {
       { /* Galeria */ }
       {pictures.length > 0 ? (
         <section className="detailSection">
-          <h2 className="detailSectionTitle">GALERÍA</h2>
+          <h2 className="detailSectionTitle">Galería</h2>
           <div className="galleryGrid">
             {pictures.slice(0, 12).map((pic, idx) => (
               <img

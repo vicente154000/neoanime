@@ -11,9 +11,9 @@ export default function Home() {
   const [query, setQuery] = useState("");
 
   // Obtenemos los animes destacados (Trending/Top)
-  const { status, data, error } = useAsync(({ signal }) => obtenerTopAnime({ limit: 12, signal }), ["top"]);  
-  const { statusGenres, data: dataGenres } = useAsync(
-    ({ signal }) => obtenerGeneros({signal }), // Añade el filtro aquí
+  const { status, data } = useAsync(({ signal }) => obtenerTopAnime({ limit: 12, signal }), ["top"]);  
+  const { status: statusGenres, data: dataGenres } = useAsync(
+    ({ signal }) => obtenerGeneros({ signal }),
     ["genres"]
   );
   const mainAnimeData = data?.data?.[0];
@@ -26,8 +26,9 @@ export default function Home() {
 
   return (
     <div className="stack">
-      <section aria-label="Buscador">
+      <section aria-label="Buscador" className="searchSection">
         <form onSubmit={handleSearch} className="searchInputWrap">
+          <IconSVG name="search" size={18} className="searchIcon" />
           <input
             className="searchInput"
             placeholder="Search titles, characters, or studios..."
@@ -64,6 +65,7 @@ export default function Home() {
         </div>
         
         {status === "loading" && <p>Cargando tendencias...</p>}
+        {status === "error" && <p className="error">No se pudo cargar las tendencias.</p>}
         {status === "success" && (
           <div className="gridDestacados">
             {data?.data?.slice(1, 5).map((anime) => (
@@ -81,7 +83,7 @@ export default function Home() {
             </Link>
         </div>
         {status === "loading" && <p>Cargando destacados...</p>}
-        {status === "error" && <p>Error al cargar destacados</p>}
+        {status === "error" && <p className="error">Error al cargar destacados.</p>}
         {status === "success" && (
             /* Nuevo contenedor para el scroll horizontal */
             <div className="featured-scroll">
@@ -98,7 +100,7 @@ export default function Home() {
         <div className="sectionTitleText">DESCUBRIR POR GENERO</div>
         <div className="genre-chipRow" aria-label="Generos">
           {statusGenres === "loading" && <p>Cargando géneros...</p>}
-          {statusGenres === "error" && <p>Error al cargar géneros...</p>}
+          {statusGenres === "error" && <p className="error">Error al cargar géneros...</p>}
           {dataGenres?.data?.map(genre => (
             <span key={genre.mal_id} className="genre-chip" onClick={() => navigate(`/anime?genre=${genre.mal_id}`)} role="button">
               {genre.name}
