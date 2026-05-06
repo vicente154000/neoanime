@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAsync } from "../hooks/useAsync";
 import { obtenerTopAnime } from "../services/jikan";
 import AnimeCard from "../components/AnimeCard";
+import IconSVG from "../components/IconSVG";
 
 export default function Home() {
   const navigate = useNavigate();
@@ -24,19 +25,7 @@ export default function Home() {
       <section aria-label="Buscador">
         <form onSubmit={handleSearch} className="searchInputWrap">
           <span className="searchIcon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
-              <path
-                d="M10.5 18.5a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z"
-                stroke="currentColor"
-                strokeWidth="2"
-              />
-              <path
-                d="M16.7 16.7 21 21"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            </svg>
+            <IconSVG name="search" />
           </span>
           <input
             className="searchInput"
