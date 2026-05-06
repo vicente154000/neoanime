@@ -184,6 +184,7 @@ body {
 }
 
 .searchInput {
+  display: flex;
   width: 100%;
   padding: 8px 12px;
   border-radius: var(--radius);
@@ -192,14 +193,60 @@ body {
   color: var(--text);
 }
 
+.featured-scroll {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 10px 0 20px 0;
+  /* Ocultamos la barra de scroll estética pero mantenemos el movimiento */
+  scrollbar-width: none; 
+  -ms-overflow-style: none;
+}
+
+.featured-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.featured-item {
+  flex: 0 0 160px; /* Ancho fijo para cada card dentro del scroll */
+  min-width: 160px;
+}
+
+/* En styles.css - CORRIGE o AÑADE esto */
+.genre-chipRow {
+  display: flex;
+  flex-wrap: wrap; /* Cambia de flex a wrap para que los chips se envuelvan */
+  gap: 12px;
+  margin-top: 16px;
+  min-height: 100px; /* Forzar altura mínima para depuración */
+}
+
+.genre-chip {
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(135deg, var(--surface2) 0%, #1a1a1a 100%);
+  border: 1px solid var(--border-soft);
+  color: var(--text);
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
 /* Estilo para los chips de géneros */
 .chipRow {
   display: flex;
   gap: 8px;
   overflow-x: auto;
   padding-bottom: 8px;
+  scrollbar-width: none; /* Firefox */
 }
-
+.chipRow::-webkit-scrollbar {
+  display: none; /* Oculta scroll en Chrome/Safari */
+}
 .chip {
   background: var(--surface2);
   padding: 6px 12px;
@@ -500,6 +547,7 @@ body {
   letter-spacing: 0.4px;
   max-width: 100%;
   white-space: normal;
+  text-decoration: none;
 }
 
 .btn:hover {
