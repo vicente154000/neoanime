@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import {useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import AnimeCard from "../components/AnimeCard.jsx";
 import Pagination from "../components/Pagination.jsx";
 import { useAsync } from "../hooks/useAsync.js";
@@ -12,19 +12,14 @@ function obtenerParam(parametrosUrl, clave, valorDefecto = "") {
   return parametrosUrl.get(clave) ?? valorDefecto;
 }
 
-
 export default function Explorar() {
-
-  const navigate = useNavigate();
-  
   const [parametrosBusqueda, establecerParametrosBusqueda] = useSearchParams();
   const consulta = obtenerParam(parametrosBusqueda, "q", "");
   const tipo = obtenerParam(parametrosBusqueda, "type", "");
   const estado = obtenerParam(parametrosBusqueda, "status", "");
   const clasificacion = obtenerParam(parametrosBusqueda, "rating", "");
   const pagina = Number(obtenerParam(parametrosBusqueda, "page", "1")) || 1;
-  
-  // TODO: Página de búsqueda con filtros y resultados
+  const generos = obtenerParam(parametrosBusqueda, "genre", "");
 
   const [borrador, setBorrador] = useState(() => ({
     consulta,
@@ -33,6 +28,48 @@ export default function Explorar() {
     clasificacion,
   }));
 
+  useEffect(() => {
+    setBorrador({
+      consulta,
+      tipo,
+      estado,
+      clasificacion,
+    });
+  }, [consulta, tipo, estado, clasificacion]);
+
+  const deps = useMemo(
+    () => [consulta, tipo, estado, clasificacion, pagina, generos],
+    [consulta, tipo, estado, clasificacion, pagina, generos],
+  );
+
+  const resultado = useAsync(
+    ({ signal }) =>
+      buscarAnime({
+        q: consulta || undefined,
+        type: tipo || undefined,
+        status: estado || undefined,
+        rating: clasificacion || undefined,
+        genres: generos || undefined, // Jikan recibe 'genres'
+        page: pagina,
+        limit: LIMITE,
+        signal,
+      }),
+    deps,
+  );
+
+  const paginacion = resultado.data?.pagination;
+  const tieneAnterior = paginacion ? paginacion.current_page > 1 : false;
+  const tieneSiguiente = Boolean(paginacion?.has_next_page);
+
+  function alRestablecer() {
+    setBorrador({
+      consulta: "",
+      tipo: "",
+      estado: "",
+      clasificacion: "",
+    });
+    establecerParametrosBusqueda({ page: "1" });
+  }
 
   function alEnviar(evento) {
     evento.preventDefault();
@@ -41,15 +78,18 @@ export default function Explorar() {
     if (borrador.tipo) siguientes.set("type", borrador.tipo);
     if (borrador.estado) siguientes.set("status", borrador.estado);
     if (borrador.clasificacion) siguientes.set("rating", borrador.clasificacion);
+    if (generos) siguientes.set("genre", generos); 
+    
     siguientes.set("page", "1");
     establecerParametrosBusqueda(siguientes);
   }
 
-  const deps = useMemo(
-    () => [consulta, tipo, estado, clasificacion, pagina],
-    [consulta, tipo, estado, clasificacion, pagina],
-  );
-  
+  function establecerPagina(siguientePagina) {
+    const siguientes = new URLSearchParams(parametrosBusqueda);
+    siguientes.set("page", String(siguientePagina));
+    establecerParametrosBusqueda(siguientes);
+  }
+
   return (
     <div className="stack">
       <div className="sectionRow">
@@ -66,8 +106,9 @@ export default function Explorar() {
             <input
               id="q"
               className="input"
-             
-              
+              value={borrador.consulta}
+              placeholder="Search titles, characters, or studios..."
+              onChange={(e) => setBorrador((s) => ({ ...s, consulta: e.target.value }))}
             />
           </div>
 
@@ -79,8 +120,8 @@ export default function Explorar() {
               <select
                 id="type"
                 className="select"
-                
-                
+                value={borrador.tipo}
+                onChange={(e) => setBorrador((s) => ({ ...s, tipo: e.target.value }))}
               >
                 <option value="">Cualquiera</option>
                 <option value="tv">TV</option>
@@ -99,8 +140,8 @@ export default function Explorar() {
               <select
                 id="status"
                 className="select"
-               
-                
+                value={borrador.estado}
+                onChange={(e) => setBorrador((s) => ({ ...s, estado: e.target.value }))}
               >
                 <option value="">Cualquiera</option>
                 <option value="airing">En emisión</option>
@@ -118,8 +159,8 @@ export default function Explorar() {
               <select
                 id="rating"
                 className="select"
-               
-                
+                value={borrador.clasificacion}
+                onChange={(e) => setBorrador((s) => ({ ...s, clasificacion: e.target.value }))}
               >
                 <option value="">Cualquiera</option>
                 <option value="g">G</option>
@@ -131,17 +172,48 @@ export default function Explorar() {
               </select>
             </div>
 
-            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+            <div>
               <button className="btn btnPrimary" type="submit">
                 Busqueda
               </button>
-              <Link className="btn" to="/anime">
+              <button className="btn" type="button" onClick={alRestablecer}>
                 Restablecer
-              </Link>
+              </button>
             </div>
           </div>
         </form>
       </section>
+
+      {resultado.status === "loading" && <p className="muted">Cargando resultados...</p>}
+      {resultado.error && <p className="error">Error al cargar resultados: {resultado.error.message}</p>}
+
+      {resultado.status === "success" && (
+        <>
+          {!resultado.data?.data || resultado.data.data.length === 0 ? (
+            <p className="muted">No se encontraron resultados para tu búsqueda.</p>
+          ) : (
+            <div className="gridDestacados">
+              {resultado.data.data.map((anime) => (
+                <AnimeCard key={anime.mal_id} anime={anime} />
+              ))}
+            </div>
+          )}
+
+          <div className="toolbar">
+            <Pagination
+              page={pagina}
+              hasPrev={tieneAnterior}
+              hasNext={tieneSiguiente}
+              onPrev={() => establecerPagina(pagina - 1)}
+              onNext={() => establecerPagina(pagina + 1)}
+            />
+            <span className="muted">
+              {/* CORREGIDO: cambiado .item.total por .items.total */}
+              {paginacion?.items?.total ? `Total aprox: ${paginacion.items.total}` : "Total no disponible"}
+            </span>
+          </div>
+        </>
+      )}
     </div>
-  )
+  );
 }

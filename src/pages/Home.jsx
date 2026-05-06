@@ -4,6 +4,7 @@ import { useAsync } from "../hooks/useAsync";
 import { obtenerTopAnime } from "../services/jikan";
 import AnimeCard from "../components/AnimeCard";
 import IconSVG from "../components/IconSVG";
+import { obtenerGeneros } from "../services/jikan";
 
 export default function Home() {
   const navigate = useNavigate();
@@ -11,8 +12,11 @@ export default function Home() {
 
   // Obtenemos los animes destacados (Trending/Top)
   const { status, data, error } = useAsync(({ signal }) => obtenerTopAnime({ limit: 12, signal }), ["top"]);  
-  const {statusGenres, data: dataGenres, error: errorGenres} = useAsync(({ signal }) => obtenerGeneros({ signal }), ["genres"]);
-
+  const { statusGenres, data: dataGenres } = useAsync(
+    ({ signal }) => obtenerGeneros({signal }), // Añade el filtro aquí
+    ["genres"]
+  );
+  const mainAnimeData = data?.data?.[0];
   const handleSearch = (e) => {
     e.preventDefault();
     if (query.trim()) {
@@ -24,9 +28,6 @@ export default function Home() {
     <div className="stack">
       <section aria-label="Buscador">
         <form onSubmit={handleSearch} className="searchInputWrap">
-          <span className="searchIcon" aria-hidden="true">
-            <IconSVG name="search" />
-          </span>
           <input
             className="searchInput"
             placeholder="Search titles, characters, or studios..."
@@ -34,14 +35,27 @@ export default function Home() {
             onChange={(e) => setQuery(e.target.value)}
           />
         </form>
+      </section>
 
-        <div className="chipRow" aria-label="Categorías" style={{ marginTop: 24 }}>
-          {['Action', 'Adventure', 'Comedy', 'Drama'].map(genre => (
-            <span key={genre} className="chip" onClick={() => navigate(`/anime?genre=${genre.toLowerCase()}`)} role="button">
-              {genre}
-            </span>
-          ))}
-        </div>
+      <section aria-label="mainAnime">
+        {status === "success" && mainAnimeData && (
+          <Link 
+            to={`/anime/${mainAnimeData.mal_id}`} 
+            className="mainAnime"
+            /* Aplicamos la imagen dinámica directamente en el estilo inline */
+            style={{ 
+              backgroundImage: `url(${mainAnimeData.images?.webp?.large_image_url || mainAnimeData.images?.jpg?.large_image_url})` 
+            }}
+          >
+            <div className="mainAnimeOverlay">
+              <div className="mainAnimeBadge">MÁS POPULAR</div>
+              <h2 className="mainAnimeTitle">{mainAnimeData.title}</h2>
+              <p className="mainAnimeMeta">
+                {mainAnimeData.type} • {mainAnimeData.score || 'N/A'} ⭐ • {mainAnimeData.episodes || '?'} EPS
+              </p>
+            </div>
+          </Link>
+        )}
       </section>
 
       <section aria-label="Trending">
@@ -53,7 +67,7 @@ export default function Home() {
         {status === "loading" && <p>Cargando tendencias...</p>}
         {status === "success" && (
           <div className="gridDestacados">
-            {data?.data?.slice(0, 6).map((anime) => (
+            {data?.data?.slice(1, 5).map((anime) => (
               <AnimeCard key={anime.mal_id} anime={anime} />
             ))}
           </div>
@@ -68,23 +82,29 @@ export default function Home() {
             </Link>
         </div>
         {status === "loading" && <p>Cargando destacados...</p>}
+        {status === "error" && <p>Error al cargar destacados</p>}
         {status === "success" && (
-          <div className="gridDestacados">
-            {data?.data?.slice(6, 12).map((anime) => (
-              <AnimeCard key={anime.mal_id} anime={anime} />
-            ))}
-          </div>
-        )}
+            /* Nuevo contenedor para el scroll horizontal */
+            <div className="featured-scroll">
+              {data?.data?.slice(5).map((anime) => (
+                <div key={anime.mal_id} className="featured-item">
+                  <AnimeCard anime={anime} />
+                </div>
+              ))}
+            </div>
+          )}
       </section>
 
       <section aria-label="Discover by genre">
         <div className="sectionTitleText">DESCUBRIR POR GENERO</div>
-        <div className="genreGrid">
+        <div className="genre-chipRow" aria-label="Generos">
           {statusGenres === "loading" && <p>Cargando géneros...</p>}
-          {statusGenres === "success" && (dataGenres?.data?.map((genre) => (
-            <Link key={genre.mal_id} to={`/anime?genre=${genre.name.toLowerCase()}`} className="genreCard">     
-            </Link>
-          )))}
+          {statusGenres === "error" && <p>Error al cargar géneros...</p>}
+          {dataGenres?.data?.map(genre => (
+            <span key={genre.mal_id} className="genre-chip" onClick={() => navigate(`/anime?genre=${genre.mal_id}`)} role="button">
+              {genre.name}
+            </span>
+          ))}
         </div>
       </section>
     </div>
