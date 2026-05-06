@@ -172,7 +172,7 @@ export default function Explorar() {
               </select>
             </div>
 
-            <div>
+            <div style={{ display: "flex", gap: 8 }}>
               <button className="btn btnPrimary" type="submit">
                 Busqueda
               </button>
