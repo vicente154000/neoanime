@@ -247,6 +247,10 @@ body {
   margin: 8px 0;
 }
 
+.animeCardInfo h3:hover {
+  color:#ffffff;
+}
+
 .animeCardInfo p {
   color: var(--muted);
   font-size: 0.8rem;
@@ -256,4 +260,8 @@ body {
   font-size: 0.8rem;
   color: var(--muted);
   text-decoration: none;
+}
+
+.linkTiny:hover{
+  color:#dc2626;
 }
