@@ -16,7 +16,7 @@ export default function Home() {
     ({ signal }) => obtenerGeneros({signal }), // Añade el filtro aquí
     ["genres"]
   );
-
+  const mainAnimeData = data?.data?.[0];
   const handleSearch = (e) => {
     e.preventDefault();
     if (query.trim()) {
@@ -37,6 +37,27 @@ export default function Home() {
         </form>
       </section>
 
+      <section aria-label="mainAnime">
+        {status === "success" && mainAnimeData && (
+          <Link 
+            to={`/anime/${mainAnimeData.mal_id}`} 
+            className="mainAnime"
+            /* Aplicamos la imagen dinámica directamente en el estilo inline */
+            style={{ 
+              backgroundImage: `url(${mainAnimeData.images?.webp?.large_image_url || mainAnimeData.images?.jpg?.large_image_url})` 
+            }}
+          >
+            <div className="mainAnimeOverlay">
+              <div className="mainAnimeBadge">MÁS POPULAR</div>
+              <h2 className="mainAnimeTitle">{mainAnimeData.title}</h2>
+              <p className="mainAnimeMeta">
+                {mainAnimeData.type} • {mainAnimeData.score || 'N/A'} ⭐ • {mainAnimeData.episodes || '?'} EPS
+              </p>
+            </div>
+          </Link>
+        )}
+      </section>
+
       <section aria-label="Trending">
         <div className="sectionTitle">
           <span className="sectionTitleBar" aria-hidden="true" />
@@ -46,7 +67,7 @@ export default function Home() {
         {status === "loading" && <p>Cargando tendencias...</p>}
         {status === "success" && (
           <div className="gridDestacados">
-            {data?.data?.slice(0, 6).map((anime) => (
+            {data?.data?.slice(1, 5).map((anime) => (
               <AnimeCard key={anime.mal_id} anime={anime} />
             ))}
           </div>
@@ -65,7 +86,7 @@ export default function Home() {
         {status === "success" && (
             /* Nuevo contenedor para el scroll horizontal */
             <div className="featured-scroll">
-              {data?.data?.slice(6).map((anime) => (
+              {data?.data?.slice(5).map((anime) => (
                 <div key={anime.mal_id} className="featured-item">
                   <AnimeCard anime={anime} />
                 </div>
