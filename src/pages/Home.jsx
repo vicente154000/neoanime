@@ -23,7 +23,7 @@ export default function Home() {
       navigate(`/anime?q=${encodeURIComponent(query)}`);
     }
   };
-  console.log("Géneros obtenidos:", dataGenres);
+
   return (
     <div className="stack">
       <section aria-label="Buscador">
