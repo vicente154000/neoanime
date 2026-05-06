@@ -23,6 +23,7 @@ export default function Home() {
       navigate(`/anime?q=${encodeURIComponent(query)}`);
     }
   };
+
   return (
     <div className="stack">
       <section aria-label="Buscador">
@@ -79,7 +80,7 @@ export default function Home() {
           {statusGenres === "loading" && <p>Cargando géneros...</p>}
           {statusGenres === "error" && <p>Error al cargar géneros...</p>}
           {dataGenres?.data?.map(genre => (
-            <span key={genre.mal_id} className="genre-chip" onClick={() => navigate(`/anime?genre=${genre.name.toLowerCase()}`)} role="button">
+            <span key={genre.mal_id} className="genre-chip" onClick={() => navigate(`/anime?genre=${genre.mal_id}`)} role="button">
               {genre.name}
             </span>
           ))}

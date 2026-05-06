@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import {useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import AnimeCard from "../components/AnimeCard.jsx";
 import Pagination from "../components/Pagination.jsx";
 import { useAsync } from "../hooks/useAsync.js";
@@ -12,20 +12,14 @@ function obtenerParam(parametrosUrl, clave, valorDefecto = "") {
   return parametrosUrl.get(clave) ?? valorDefecto;
 }
 
-
-
 export default function Explorar() {
-
-  
-  
   const [parametrosBusqueda, establecerParametrosBusqueda] = useSearchParams();
   const consulta = obtenerParam(parametrosBusqueda, "q", "");
   const tipo = obtenerParam(parametrosBusqueda, "type", "");
   const estado = obtenerParam(parametrosBusqueda, "status", "");
   const clasificacion = obtenerParam(parametrosBusqueda, "rating", "");
   const pagina = Number(obtenerParam(parametrosBusqueda, "page", "1")) || 1;
-  
-  // TODO: Página de búsqueda con filtros y resultados
+  const generos = obtenerParam(parametrosBusqueda, "genre", "");
 
   const [borrador, setBorrador] = useState(() => ({
     consulta,
@@ -33,9 +27,19 @@ export default function Explorar() {
     estado,
     clasificacion,
   }));
+
+  useEffect(() => {
+    setBorrador({
+      consulta,
+      tipo,
+      estado,
+      clasificacion,
+    });
+  }, [consulta, tipo, estado, clasificacion]);
+
   const deps = useMemo(
-    () => [consulta, tipo, estado, clasificacion, pagina],
-    [consulta, tipo, estado, clasificacion, pagina],
+    () => [consulta, tipo, estado, clasificacion, pagina, generos],
+    [consulta, tipo, estado, clasificacion, pagina, generos],
   );
 
   const resultado = useAsync(
@@ -45,6 +49,7 @@ export default function Explorar() {
         type: tipo || undefined,
         status: estado || undefined,
         rating: clasificacion || undefined,
+        genres: generos || undefined, // Jikan recibe 'genres'
         page: pagina,
         limit: LIMITE,
         signal,
@@ -57,17 +62,14 @@ export default function Explorar() {
   const tieneSiguiente = Boolean(paginacion?.has_next_page);
 
   function alRestablecer() {
-  // Devolver el estado del formulario a su valor inicial vacío
-  setBorrador({
-    consulta: "",
-    tipo: "",
-    estado: "",
-    clasificacion: "",
-  });
-
-  // Limpiamos por completo los filtros de la URL (dejando solo la página 1 si quieres)
-  establecerParametrosBusqueda({ page: "1" });
-}
+    setBorrador({
+      consulta: "",
+      tipo: "",
+      estado: "",
+      clasificacion: "",
+    });
+    establecerParametrosBusqueda({ page: "1" });
+  }
 
   function alEnviar(evento) {
     evento.preventDefault();
@@ -76,6 +78,8 @@ export default function Explorar() {
     if (borrador.tipo) siguientes.set("type", borrador.tipo);
     if (borrador.estado) siguientes.set("status", borrador.estado);
     if (borrador.clasificacion) siguientes.set("rating", borrador.clasificacion);
+    if (generos) siguientes.set("genre", generos); 
+    
     siguientes.set("page", "1");
     establecerParametrosBusqueda(siguientes);
   }
@@ -86,8 +90,6 @@ export default function Explorar() {
     establecerParametrosBusqueda(siguientes);
   }
 
-  
-  
   return (
     <div className="stack">
       <div className="sectionRow">
@@ -120,7 +122,6 @@ export default function Explorar() {
                 className="select"
                 value={borrador.tipo}
                 onChange={(e) => setBorrador((s) => ({ ...s, tipo: e.target.value }))}
-                
               >
                 <option value="">Cualquiera</option>
                 <option value="tv">TV</option>
@@ -141,7 +142,6 @@ export default function Explorar() {
                 className="select"
                 value={borrador.estado}
                 onChange={(e) => setBorrador((s) => ({ ...s, estado: e.target.value }))}
-                
               >
                 <option value="">Cualquiera</option>
                 <option value="airing">En emisión</option>
@@ -161,7 +161,6 @@ export default function Explorar() {
                 className="select"
                 value={borrador.clasificacion}
                 onChange={(e) => setBorrador((s) => ({ ...s, clasificacion: e.target.value }))}
-                
               >
                 <option value="">Cualquiera</option>
                 <option value="g">G</option>
@@ -173,7 +172,7 @@ export default function Explorar() {
               </select>
             </div>
 
-            <div >
+            <div>
               <button className="btn btnPrimary" type="submit">
                 Busqueda
               </button>
@@ -190,11 +189,11 @@ export default function Explorar() {
 
       {resultado.status === "success" && (
         <>
-          {resultado.data?.data?.legth ? (
+          {!resultado.data?.data || resultado.data.data.length === 0 ? (
             <p className="muted">No se encontraron resultados para tu búsqueda.</p>
           ) : (
             <div className="gridDestacados">
-              {resultado.data?.data?.map((anime) =>(
+              {resultado.data.data.map((anime) => (
                 <AnimeCard key={anime.mal_id} anime={anime} />
               ))}
             </div>
@@ -205,17 +204,16 @@ export default function Explorar() {
               page={pagina}
               hasPrev={tieneAnterior}
               hasNext={tieneSiguiente}
-              onPrev={ () => establecerPagina(pagina -1)}
-              onNext={ () => establecerPagina(pagina +1)}
+              onPrev={() => establecerPagina(pagina - 1)}
+              onNext={() => establecerPagina(pagina + 1)}
             />
             <span className="muted">
-              {paginacion?.item?.total ? `Total aprox: ${paginacion.items.total}`: "Total no disonible"}
+              {/* CORREGIDO: cambiado .item.total por .items.total */}
+              {paginacion?.items?.total ? `Total aprox: ${paginacion.items.total}` : "Total no disponible"}
             </span>
           </div>
         </>
       )}
-    
-    
     </div>
-  )
+  );
 }
