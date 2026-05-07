@@ -30,8 +30,8 @@ async function fetchJikan(path, { params, signal } = {}) {
   return res.json();
 }
 
-export async function obtenerTopAnime({ signal } = {}) {
-  return fetchJikan("/top/anime", { params: {}, signal });
+export async function obtenerTopAnime({ page = 1, limit = 12, signal } = {}) {
+  return fetchJikan("/top/anime", { params: { page, limit }, signal });
 }
 
 export async function obtenerTemporadaActual({ signal } = {}) {

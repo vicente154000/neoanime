@@ -11,10 +11,10 @@ export default function Home() {
   const [query, setQuery] = useState("");
 
   // Obtenemos los animes destacados (Trending/Top)
-  const { status, data, error } = useAsync(({ signal }) => obtenerTopAnime({ signal }), ["top"]);  
-  const { statusTrending, data: dataTrending} = useAsync(({ signal }) => obtenerTemporadaActual({ signal }), ["trending"]);
+  const { status, data } = useAsync(({ signal }) => obtenerTopAnime({ signal }), ["top"]);  
+  const { statusTrending, data: dataTrending } = useAsync(({ signal }) => obtenerTemporadaActual({ signal }), ["trending"]);
   const { statusGenres, data: dataGenres } = useAsync(
-    ({ signal }) => obtenerGeneros({signal }), // Añade el filtro aquí
+    ({ signal }) => obtenerGeneros({ signal }), // Añade el filtro aquí
     ["genres"]
   );
   const mainAnimeData = data?.data?.[0];
@@ -27,8 +27,9 @@ export default function Home() {
 
   return (
     <div className="stack">
-      <section aria-label="Buscador">
+      <section aria-label="Buscador" className="searchSection">
         <form onSubmit={handleSearch} className="searchInputWrap">
+          <IconSVG name="search" size={18} className="searchIcon" />
           <input
             className="searchInput"
             placeholder="Search titles, characters, or studios..."
@@ -64,8 +65,9 @@ export default function Home() {
           <span className="sectionTitleText">TENDENCIAS ACTUALES</span>
         </div>
         
-        {status === "loading" && <p>Cargando tendencias...</p>}
-        {status === "success" && (
+        {statusTrending === "loading" && <p>Cargando tendencias...</p>}
+        {statusTrending === "error" && <p className="error">No se pudo cargar las tendencias.</p>}
+        {statusTrending === "success" && (
           <div className="gridDestacados">
             {dataTrending?.data?.slice(0, 6).map((anime) => (
               <AnimeCard key={anime.mal_id} anime={anime} />
@@ -82,7 +84,7 @@ export default function Home() {
             </Link>
         </div>
         {status === "loading" && <p>Cargando destacados...</p>}
-        {status === "error" && <p>Error al cargar destacados</p>}
+        {status === "error" && <p className="error">Error al cargar destacados.</p>}
         {status === "success" && (
             /* Nuevo contenedor para el scroll horizontal */
             <div className="featured-scroll">
@@ -99,7 +101,7 @@ export default function Home() {
         <div className="sectionTitleText">DESCUBRIR POR GENERO</div>
         <div className="genre-chipRow" aria-label="Generos">
           {statusGenres === "loading" && <p>Cargando géneros...</p>}
-          {statusGenres === "error" && <p>Error al cargar géneros...</p>}
+          {statusGenres === "error" && <p className="error">Error al cargar géneros...</p>}
           {dataGenres?.data?.map(genre => (
             <span key={genre.mal_id} className="genre-chip" onClick={() => navigate(`/anime?genre=${genre.mal_id}`)} role="button">
               {genre.name}

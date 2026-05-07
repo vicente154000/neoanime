@@ -1,10 +1,11 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import { useAsync } from "../hooks/useAsync";
 import { obtenerAnimePorId, obtenerPersonajesAnime, obtenerImagenesAnime } from "../services/jikan";
 import { posterAnime, tituloAnime, unirGeneros } from "../utils/anime";
 
 export default function Detalles() {
   const { id } = useParams();
+  const navigate = useNavigate();
 
   const result = useAsync(
     async ({ signal }) => {
@@ -22,8 +23,8 @@ export default function Detalles() {
     [id],
   );
 
-  if (result.status === "loading") return <p className="muted">Cargando detalle…</p>;
-  if (result.status === "error") return <p className="error">No se pudo cargar el detalle.</p>;
+  if (result.status === "loading") return <p className="muted" role="status" aria-live="polite">Cargando detalle…</p>;
+  if (result.status === "error") return <p className="error" role="alert">No se pudo cargar el detalle.</p>;
 
   const anime = result.data?.detail?.data;
   if (!anime) return <p className="muted">No encontrado.</p>;
@@ -43,7 +44,7 @@ export default function Detalles() {
   return (
     <div className="stack">
       { /* Seccion imagen y detalles  principales para el anime */ }
-      <section className="detailHero" aria-label={title}>
+      <section className="detailHero" aria-labelledby="detail-title">
         <img className="detailHeroImg" src={poster} alt="" />
         <div className="detailHeroOverlay" aria-hidden="true" />
 
@@ -54,7 +55,7 @@ export default function Detalles() {
             </span>
           </div>
 
-          <h1 className="detailTitle">
+          <h1 id="detail-title" className="detailTitle">
             {title}
           </h1>
 
@@ -68,12 +69,12 @@ export default function Detalles() {
           </div>
 
           <div className="heroActions">
-            <Link to="/anime" className="btn">
-              BACK
-            </Link>
+            <button type="button" className="btn" onClick={() => navigate(-1)}>
+              ← Atras
+            </button>
             {anime.url ? (
               <a className="btn btnPrimary" href={anime.url} target="_blank" rel="noreferrer">
-                READ MORE
+                Leer más <span className="sr-only">(Se abre en otra pestaña)</span>
               </a>
             ) : null}
           </div>
@@ -83,7 +84,7 @@ export default function Detalles() {
       { /* Sinopsis */ }
       <section className="panel" aria-label="Synopsis">
         <div className="detailSectionTitle" style={{ marginBottom: 12 }}>
-          SINOPSIS
+          Sinopsis
         </div>
         <p className="muted" style={{ margin: 0, lineHeight: 1.65 }}>
           {anime.synopsis || "Sinopsis no disponible."}
@@ -96,14 +97,14 @@ export default function Detalles() {
       { /* Personajes */ }
       {characters.length > 0 ? (
         <section className="detailSection">
-          <h2 className="detailSectionTitle">PERSONAJES</h2>
+          <h2 className="detailSectionTitle">Personajes</h2>
           <div className="gridCards">
             {characters.slice(0, 12).map((char) => (
               <article key={char.character?.mal_id ?? char.mal_id} className="characterCard">
                 <img
                   className="characterImg"
                   src={char.character?.images?.jpg?.image_url ?? char.images?.jpg?.image_url}
-                  alt={char.character?.name ?? char.name}
+                  alt=""
                   loading="lazy"
                 />
                 <div className="characterInfo">
@@ -123,7 +124,7 @@ export default function Detalles() {
       { /* Galeria */ }
       {pictures.length > 0 ? (
         <section className="detailSection">
-          <h2 className="detailSectionTitle">GALERÍA</h2>
+          <h2 className="detailSectionTitle">Galería</h2>
           <div className="galleryGrid">
             {pictures.slice(0, 12).map((pic, idx) => (
               <img
