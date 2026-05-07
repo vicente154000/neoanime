@@ -1,23 +1,39 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAsync } from "../hooks/useAsync";
-import { obtenerTemporadaActual, obtenerTopAnime } from "../services/jikan";
+import { obtenerTemporadaActual, obtenerTopAnime, obtenerGeneros } from "../services/jikan";
 import AnimeCard from "../components/AnimeCard";
 import IconSVG from "../components/IconSVG";
-import { obtenerGeneros } from "../services/jikan";
 
 export default function Home() {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
 
-  // Obtenemos los animes destacados (Trending/Top)
-  const { status, data } = useAsync(({ signal }) => obtenerTopAnime({ signal }), ["top"]);  
-  const { statusTrending, data: dataTrending } = useAsync(({ signal }) => obtenerTemporadaActual({ signal }), ["trending"]);
-  const { statusGenres, data: dataGenres } = useAsync(
-    ({ signal }) => obtenerGeneros({ signal }), // Añade el filtro aquí
-    ["genres"]
+  // 1. UNIFICAMOS LAS PETICIONES DE ANIME
+  // Esto hace que solo haya un estado de carga para la parte principal de la web
+  const animeResult = useAsync(async ({ signal }) => {
+    const [top, trending] = await Promise.all([
+      obtenerTopAnime({signal }),
+      obtenerTemporadaActual({ signal })
+    ]);
+    return { top, trending };
+  }, []);
+
+  // 2. PETICIÓN DE GÉNEROS POR SEPARADO (con la señal corregida)
+  const genresResult = useAsync(
+    ({ signal }) => obtenerGeneros({}, signal), 
+    []
   );
-  const mainAnimeData = data?.data?.[0];
+
+  // Desestructuramos para mantener limpio el código
+  const { status, data, error } = animeResult;
+  const { status: statusGenres, data: dataGenres } = genresResult;
+
+  // Variables de conveniencia
+  const mainAnimeData = data?.top?.data?.[0];
+  const trendingList = data?.trending?.data?.slice(0, 6) || [];
+  const featuredList = data?.top?.data?.slice(1) || [];
+
   const handleSearch = (e) => {
     e.preventDefault();
     if (query.trim()) {
@@ -39,6 +55,7 @@ export default function Home() {
         </form>
       </section>
 
+      {/* BANNER PRINCIPAL */}
       <section aria-label="mainAnime">
         {status === "success" && mainAnimeData && (
           <Link 
@@ -59,23 +76,25 @@ export default function Home() {
         )}
       </section>
 
+      {/* TENDENCIAS (TEMPORADA ACTUAL) */}
       <section aria-label="Trending">
         <div className="sectionTitle">
           <span className="sectionTitleBar" aria-hidden="true" />
           <span className="sectionTitleText">TENDENCIAS ACTUALES</span>
         </div>
         
-        {statusTrending === "loading" && <p>Cargando tendencias...</p>}
-        {statusTrending === "error" && <p className="error">No se pudo cargar las tendencias.</p>}
-        {statusTrending === "success" && (
+        {status === "loading" && <p className="muted">Cargando tendencias...</p>}
+        {status === "error" && <p className="error">No se pudo cargar las tendencias.</p>}
+        {status === "success" && (
           <div className="gridDestacados">
-            {dataTrending?.data?.slice(0, 6).map((anime) => (
+            {trendingList.map((anime) => (
               <AnimeCard key={anime.mal_id} anime={anime} />
             ))}
           </div>
         )}
       </section>
 
+      {/* DESTACADOS (TOP ANIME) EN SCROLL */}
       <section aria-label="Featured titles">
         <div className="sectionRow">
           <div className="sectionTitleText">TITULOS DESTACADOS</div>
@@ -83,12 +102,10 @@ export default function Home() {
               EXPLORAR TODO
             </Link>
         </div>
-        {status === "loading" && <p>Cargando destacados...</p>}
-        {status === "error" && <p className="error">Error al cargar destacados.</p>}
+        {status === "loading" && <p className="muted">Cargando destacados...</p>}
         {status === "success" && (
-            /* Nuevo contenedor para el scroll horizontal */
             <div className="featured-scroll">
-              {data?.data?.slice(1).map((anime) => (
+              {featuredList.map((anime) => (
                 <div key={anime.mal_id} className="featured-item">
                   <AnimeCard anime={anime} />
                 </div>
@@ -97,13 +114,18 @@ export default function Home() {
           )}
       </section>
 
+      {/* GÉNEROS */}
       <section aria-label="Discover by genre">
         <div className="sectionTitleText">DESCUBRIR POR GENERO</div>
         <div className="genre-chipRow" aria-label="Generos">
-          {statusGenres === "loading" && <p>Cargando géneros...</p>}
-          {statusGenres === "error" && <p className="error">Error al cargar géneros...</p>}
-          {dataGenres?.data?.map(genre => (
-            <span key={genre.mal_id} className="genre-chip" onClick={() => navigate(`/anime?genre=${genre.mal_id}`)} role="button">
+          {statusGenres === "loading" && <p className="muted">Cargando géneros...</p>}
+          {statusGenres === "success" && dataGenres?.data?.slice(0).map(genre => (
+            <span 
+              key={genre.mal_id} 
+              className="genre-chip" 
+              onClick={() => navigate(`/anime?genre=${genre.mal_id}`)} 
+              role="button"
+            >
               {genre.name}
             </span>
           ))}
