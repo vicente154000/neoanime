@@ -8,7 +8,7 @@ export function useAsync(asyncFunction, deps = []) {
   });
 
   const requestIdRef = useRef(0);
-  // La función es una que devuelve una promesa que 
+  // La función devuelve una promesa que 
   // resuelve con los datos. Se pasa por referencia para
   // evitar que se vuelva a ejecutar al cambiar el estado.
   const asyncFunctionRef = useRef(asyncFunction);
@@ -37,7 +37,6 @@ export function useAsync(asyncFunction, deps = []) {
         if (requestId !== requestIdRef.current) return;
         setState({ status: "error", data: null, error });
       });
-
     return () => controller.abort();
   }, deps);
 
