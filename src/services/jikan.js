@@ -34,8 +34,8 @@ export async function obtenerTopAnime({ signal } = {}) {
   return fetchJikan("/top/anime", { params: {}, signal });
 }
 
-export async function obtenerTemporadaActual({ page = 1, limit = 12, signal } = {}) {
-  return fetchJikan("/seasons/now", { params: { page, limit }, signal });
+export async function obtenerTemporadaActual({ signal } = {}) {
+  return fetchJikan("/seasons/now", { params: {}, signal });
 }
 
 export async function obtenerAnimePorId({ id, signal } = {}) {

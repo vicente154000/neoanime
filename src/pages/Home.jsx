@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAsync } from "../hooks/useAsync";
-import { obtenerTopAnime } from "../services/jikan";
+import { obtenerTemporadaActual, obtenerTopAnime } from "../services/jikan";
 import AnimeCard from "../components/AnimeCard";
 import IconSVG from "../components/IconSVG";
 import { obtenerGeneros } from "../services/jikan";
@@ -11,7 +11,8 @@ export default function Home() {
   const [query, setQuery] = useState("");
 
   // Obtenemos los animes destacados (Trending/Top)
-  const { status, data, error } = useAsync(({ signal }) => obtenerTopAnime({ limit: 12, signal }), ["top"]);  
+  const { status, data, error } = useAsync(({ signal }) => obtenerTopAnime({ signal }), ["top"]);  
+  const { statusTrending, data: dataTrending} = useAsync(({ signal }) => obtenerTemporadaActual({ signal }), ["trending"]);
   const { statusGenres, data: dataGenres } = useAsync(
     ({ signal }) => obtenerGeneros({signal }), // Añade el filtro aquí
     ["genres"]
@@ -66,7 +67,7 @@ export default function Home() {
         {status === "loading" && <p>Cargando tendencias...</p>}
         {status === "success" && (
           <div className="gridDestacados">
-            {data?.data?.slice(1, 5).map((anime) => (
+            {dataTrending?.data?.slice(0, 6).map((anime) => (
               <AnimeCard key={anime.mal_id} anime={anime} />
             ))}
           </div>
@@ -85,7 +86,7 @@ export default function Home() {
         {status === "success" && (
             /* Nuevo contenedor para el scroll horizontal */
             <div className="featured-scroll">
-              {data?.data?.slice(5).map((anime) => (
+              {data?.data?.slice(1).map((anime) => (
                 <div key={anime.mal_id} className="featured-item">
                   <AnimeCard anime={anime} />
                 </div>
