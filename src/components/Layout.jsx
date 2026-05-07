@@ -25,14 +25,11 @@ export default function Layout() {
               <span>HOME</span>
             </NavLink>
 
+            <IconSVG name="neoanime" className="bottomNavItem" size={40} />
+
             <NavLink to="/anime" end className="bottomNavItem">
               <IconSVG name="browse" />
               <span>BROWSE</span>
-            </NavLink>
-
-            <NavLink to="/anime/profile" className="bottomNavItem">
-              <IconSVG name="profile" />
-              <span>PROFILE</span>
             </NavLink>
           </div>
         </nav>

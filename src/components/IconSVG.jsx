@@ -68,6 +68,17 @@ const ICONS = {
       />
     </svg>
   ),
+  neoanime: (
+    <svg viewBox="0 0 24 24" fill="none">
+      <path
+        d="M4 21v-18l16 18v-18"
+        stroke="#e53935"
+        strokeWidth="6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  ),
 };
 
 export default function IconSVG({ name, size = 24, color, className = "", ...props }) {
