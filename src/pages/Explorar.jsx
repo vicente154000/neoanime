@@ -93,7 +93,7 @@ export default function Explorar() {
   return (
     <div className="stack">
       <div className="sectionRow">
-        <div className="sectionTitleText">TITULOS DESTACADOS</div>
+        <h1 className="sectionTitleText" role="heading" aria-level="1">TITULOS DESTACADOS</h1>
         <span className="muted">busqueda + filtros</span>
       </div>
 

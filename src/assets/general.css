@@ -665,11 +665,46 @@ body {
   margin-inline: auto;
 }
 
+/* 1. Base del panel */
 .panel {
   border: 1px solid var(--border);
-  background: rgba(27, 27, 27, 0.85);
+  font-size: 13px;
+  font-weight: normal;
+  background: #1a1a1a;
   border-radius: var(--radius-lg);
   padding: 16px;
+  color: #a18784; /* Color café para el texto plano */
+}
+
+/* 2. Color café SOLO para las etiquetas (Labels) */
+.panel label {
+  color: #a18784 !important;
+}
+
+/* 3. Inputs y Selects: Texto blanco para máximo contraste */
+.panel .select {
+  background-color: #2a2a2a;
+  color: #ffffff !important; 
+  border: 1px solid #444444;
+  font-size: 14px; /* Un pelín más grande ayuda al contraste visual */
+}
+
+/* 4. El Placeholder: El texto "Search titles..." */
+.panel .input::placeholder {
+  color: #b8a2a0; 
+}
+
+/* 5. Botones */
+.panel .btnPrimary {
+  background-color: #e50914;
+  color: #ffffff !important;
+  border: none;
+}
+
+.panel .btn:not(.btnPrimary) {
+  background-color: #333333;
+  color: #ffffff !important;
+  border: 1px solid #444444;
 }
 
 /* Formularios, inputs, toolbars y paginación */

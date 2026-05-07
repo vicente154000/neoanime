@@ -15,7 +15,7 @@ export default function AnimeCard({ anime }) {
         />
       </div>
       <div className="animeCardInfo">
-        <h3>{titulo}</h3>
+        <h2>{titulo}</h2>
         <p>{anime.type}</p>
       </div>
     </Link>
