@@ -96,18 +96,19 @@ export default function Home() {
 
       {/* DESTACADOS (TOP ANIME) EN SCROLL */}
       <section aria-label="Featured titles">
-        <div className="sectionRow">
-          <div className="sectionTitleText">TITULOS DESTACADOS</div>
-            <Link className="linkTiny" to="/anime">
-              EXPLORAR TODO
-            </Link>
+        <div className="sectionTitle sectionTitleRow">
+          <span className="sectionTitleBar" aria-hidden="true" />
+          <span className="sectionTitleText">TITULOS DESTACADOS</span>
+          <Link className="linkTiny" to="/anime" style={{ marginLeft: "auto" }}>
+            EXPLORAR TODO
+          </Link>
         </div>
         {status === "loading" && <p className="muted">Cargando destacados...</p>}
         {status === "success" && (
             <div className="featured-scroll">
               {featuredList.map((anime) => (
                 <div key={anime.mal_id} className="featured-item">
-                  <AnimeCard anime={anime} />
+                  <AnimeCard anime={anime} variant="poster" />
                 </div>
               ))}
             </div>
@@ -116,7 +117,10 @@ export default function Home() {
 
       {/* GÉNEROS */}
       <section aria-label="Discover by genre">
-        <div className="sectionTitleText">DESCUBRIR POR GENERO</div>
+        <div className="sectionTitle sectionTitleRow">
+          <span className="sectionTitleBar" aria-hidden="true" />
+          <div className="sectionTitleText">DESCUBRIR POR GENERO</div>
+        </div>
         <div className="genre-chipRow" aria-label="Generos">
           {statusGenres === "loading" && <p className="muted">Cargando géneros...</p>}
           {statusGenres === "success" && dataGenres?.data?.slice(0).map(genre => (
