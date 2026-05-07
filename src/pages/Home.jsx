@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAsync } from "../hooks/useAsync";
-import { obtenerTopAnime } from "../services/jikan";
+import { obtenerTemporadaActual, obtenerTopAnime } from "../services/jikan";
 import AnimeCard from "../components/AnimeCard";
 import IconSVG from "../components/IconSVG";
 import { obtenerGeneros } from "../services/jikan";
@@ -11,9 +11,10 @@ export default function Home() {
   const [query, setQuery] = useState("");
 
   // Obtenemos los animes destacados (Trending/Top)
-  const { status, data } = useAsync(({ signal }) => obtenerTopAnime({ limit: 12, signal }), ["top"]);  
-  const { status: statusGenres, data: dataGenres } = useAsync(
-    ({ signal }) => obtenerGeneros({ signal }),
+  const { status, data } = useAsync(({ signal }) => obtenerTopAnime({ signal }), ["top"]);  
+  const { statusTrending, data: dataTrending } = useAsync(({ signal }) => obtenerTemporadaActual({ signal }), ["trending"]);
+  const { statusGenres, data: dataGenres } = useAsync(
+    ({ signal }) => obtenerGeneros({ signal }), // Añade el filtro aquí
     ["genres"]
   );
   const mainAnimeData = data?.data?.[0];
@@ -64,11 +65,11 @@ export default function Home() {
           <span className="sectionTitleText">TENDENCIAS ACTUALES</span>
         </div>
         
-        {status === "loading" && <p>Cargando tendencias...</p>}
-        {status === "error" && <p className="error">No se pudo cargar las tendencias.</p>}
-        {status === "success" && (
+        {statusTrending === "loading" && <p>Cargando tendencias...</p>}
+        {statusTrending === "error" && <p className="error">No se pudo cargar las tendencias.</p>}
+        {statusTrending === "success" && (
           <div className="gridDestacados">
-            {data?.data?.slice(1, 5).map((anime) => (
+            {dataTrending?.data?.slice(0, 6).map((anime) => (
               <AnimeCard key={anime.mal_id} anime={anime} />
             ))}
           </div>
@@ -87,7 +88,7 @@ export default function Home() {
         {status === "success" && (
             /* Nuevo contenedor para el scroll horizontal */
             <div className="featured-scroll">
-              {data?.data?.slice(5).map((anime) => (
+              {data?.data?.slice(1).map((anime) => (
                 <div key={anime.mal_id} className="featured-item">
                   <AnimeCard anime={anime} />
                 </div>

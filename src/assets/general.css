@@ -217,7 +217,7 @@ body {
   outline: none;
 }
 
-/* En styles.css */
+/* En src/assets/general.css */
 .mainAnime {
   margin-top: 1rem;
   height: 480px; /* Un poco más de altura para impacto visual */
@@ -270,26 +270,45 @@ body {
   margin: 0;
 }
 
+/* 1. Modificamos el contenedor para permitir el scroll visible */
 .featured-scroll {
   display: flex;
   gap: 16px;
   overflow-x: auto;
   padding: 10px 0 20px 0;
-  /* Ocultamos la barra de scroll estética pero mantenemos el movimiento */
-  scrollbar-width: none; 
-  -ms-overflow-style: none;
+  /* Eliminamos scrollbar-width: none y -ms-overflow-style: none */
+  scroll-behavior: smooth; /* Para que el scroll sea fluido */
 }
 
+/* 2. Definimos el tamaño y forma de la barra (track) */
 .featured-scroll::-webkit-scrollbar {
-  display: none;
+  display: block; /* La volvemos a mostrar */
+  height: 6px;    /* Grosor de la barra horizontal */
 }
 
+/* 3. El fondo de la barra */
+.featured-scroll::-webkit-scrollbar-track {
+  background: var(--surface); /* Usamos tu color de fondo secundario */
+  border-radius: 10px;
+}
+
+/* 4. El "tirador" (la parte que se mueve) */
+.featured-scroll::-webkit-scrollbar-thumb {
+  background: var(--border); /* Un color grisáceo sutil */
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+/* 5. Efecto al pasar el ratón sobre el tirador */
+.featured-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--accent); /* Se vuelve roja (tu color accent) al tocarla */
+}
 .featured-item {
   flex: 0 0 160px; /* Ancho fijo para cada card dentro del scroll */
   min-width: 160px;
 }
 
-/* En styles.css - CORRIGE o AÑADE esto */
+/* En src/assets/general.css - CORRIGE o AÑADE esto */
 .genre-chipRow {
   display: flex;
   flex-wrap: wrap; /* Cambia de flex a wrap para que los chips se envuelvan */
@@ -571,8 +590,9 @@ body {
   font-weight: 700;
   color: var(--text);
   line-height: 1.3;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
+  display: -webkit-box; 
+  line-clamp: 2; 
+  -webkit-line-clamp: 2;/* webkit es un prefijo de navegador, se utiliza para que los motores de renderizado basados en WebKit reconozcan propiedades */
   -webkit-box-orient: vertical;
   line-clamp: 2;
   overflow: hidden;
