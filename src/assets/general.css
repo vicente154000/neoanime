@@ -8,22 +8,39 @@
 :root {
   color-scheme: dark;
 
-  /* Figma-ish tokens */
+  /* Colores Base */
   --bg: #131313;
+  --bg-darker: #0e0e0e;
   --surface: #1b1b1b;
   --surface2: #2a2a2a;
+  --surface-overlay: rgba(27, 27, 27, 0.85);
+  
+  /* Colores de Texto */
   --text: #e2e2e2;
+  --text-white: #ffffff;
+  --text-muted-alt: #cccccc;
   --muted: rgba(233, 188, 182, 0.92);
   --muted-strong: #e9bcb6;
+  
+  /* Identidad y Acentos */
   --accent: #e50914;
+  --accent-alt: #ef4444;      /* Usado en el logo */
+  --accent-dark: #990000;     /* Usado en botones primarios */
+  --accent-hover: #dc2626;    /* Usado en enlaces */
+  --rating-gold: #fbbf24;
+  
+  /* Bordes y Sombras */
   --border: rgba(255, 255, 255, 0.05);
   --border-soft: rgba(94, 63, 59, 0.3);
+  --shadow-accent: rgba(229, 9, 20, 0.5);
 
+  /* Dimensiones y Radio */
   --radius-lg: 8px;
   --radius: 4px;
   --radius-sm: 2px;
+  --radius-pill: 999px;
 
-  /* Responsive layout */
+  /* Layout */
   --frame-max: 430px;
   --gutter: clamp(16px, 6vw, 24px);
   --nav-h: 80px;
@@ -94,7 +111,7 @@ body {
   font-size: 24px;
   line-height: 32px;
   letter-spacing: -1.2px;
-  color: #ef4444;
+  color: var(--accent-alt);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -517,14 +534,14 @@ body {
   display: block;
   margin-bottom: 15px;
   text-decoration: none;
-  color: #cccccc;
+  color: var(--text-muted-alt);
   font-family: Manrope, Inter, system-ui;
 }
 
 .animeCardPoster {
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  background-color: #2a2a2a;
+  background-color: var(--surface2);
 }
 
 .animeCardPoster img {
@@ -539,7 +556,7 @@ body {
 }
 
 .animeCardInfo h3:hover {
-  color:#ffffff;
+  color: var(--text-white);
 }
 
 .animeCardInfo p {
@@ -554,14 +571,14 @@ body {
 }
 
 .linkTiny:hover{
-  color:#dc2626;
+  color: var(--accent-hover);
 }
 /* SECCION DETALLE */
 
 .pill {
-  border: 1px solid rgba(94, 63, 59, 0.3);
+  border: 1px solid var(--border-soft);
   background: rgba(53, 53, 53, 0.3);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 4px 10px;
   font-size: 12px;
   font-weight: 600;
@@ -656,7 +673,7 @@ body {
   height: 2px;
   background: var(--accent);
   border-radius: 2px;
-  box-shadow: 0 0 12px rgba(229, 9, 20, 0.5);
+  box-shadow: 0 0 12px var(--shadow-accent);
 }
 
 .detailSectionTitle {
@@ -802,9 +819,9 @@ body {
 }
 
 .btnPrimary {
-  background: #990000;
+  background: var(--accent-dark);
   border-color: transparent;
-  color: #ffffff;
+  color: var(--text-white);
 }
 
 .container {
@@ -815,9 +832,9 @@ body {
 /* 1. Base del panel */
 .panel {
   border: 1px solid var(--border);
+  background: var(--surface-overlay);
   font-size: 13px;
   font-weight: normal;
-  background: #1a1a1a;
   border-radius: var(--radius-lg);
   padding: 16px;
   color: #a18784; /* Color café para el texto plano */
