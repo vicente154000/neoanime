@@ -1,14 +1,27 @@
 export default function Pagination({ page, hasPrev, hasNext, onPrev, onNext }) {
-  // TODO: Botones de paginación
   return (
-    <div className="pagination">
-      <button onClick={onPrev} disabled={!hasPrev}>
-        Anterior
+    <nav className="pagination" aria-label="Paginación">
+      <button
+        type="button"
+        className="paginationBtn"
+        onClick={onPrev}
+        disabled={!hasPrev}
+        aria-label="Página anterior"
+      >
+        ← Anterior
       </button>
-      <span className="paginaActual">Página {page}</span>
-      <button onClick={onNext} disabled={!hasNext}>
-        Siguiente
+      <span className="paginationPage" aria-current="page">
+        Página {page}
+      </span>
+      <button
+        type="button"
+        className="paginationBtn"
+        onClick={onNext}
+        disabled={!hasNext}
+        aria-label="Página siguiente"
+      >
+        Siguiente →
       </button>
-    </div>
+    </nav>
   )
 }

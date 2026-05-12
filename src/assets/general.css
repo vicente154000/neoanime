@@ -188,6 +188,42 @@ body {
   gap: 8px;
   align-items: center;
 }
+
+.paginationBtn {
+  border: 1px solid var(--border-soft);
+  background: rgba(53, 53, 53, 0.4);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  letter-spacing: 0.3px;
+  transition: background 0.2s, border-color 0.2s, opacity 0.2s;
+}
+
+.paginationBtn:hover:not(:disabled) {
+  background: var(--surface2);
+  border-color: rgba(94, 63, 59, 0.6);
+}
+
+.paginationBtn:focus-visible {
+  outline: 2px solid rgba(167, 139, 250, 0.5);
+  outline-offset: 2px;
+}
+
+.paginationBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.paginationPage {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted-strong);
+  white-space: nowrap;
+}
 .detallesPage {
   display: grid;
   gap: 16px;
@@ -232,6 +268,69 @@ body {
   color: var(--text);
   font-size: 14px;
   outline: none;
+}
+
+.posterCard {
+  width: 200px;
+  height: 300px;
+  flex: 0 0 auto;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  scroll-snap-align: start;
+}
+
+.posterCard img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Card grid (variante full / compact de AnimeCard) */
+.cardGridItem {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: transform 0.2s;
+}
+
+.cardGridItem:hover {
+  transform: translateY(-2px);
+}
+
+.cardGridItem img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.cardGridBody {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 68px;
+}
+
+.cardGridTitle {
+  font-family: Manrope, Inter, system-ui;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+  min-height: calc(16px * 1.3 * 2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-clamp: 2;
+  overflow: hidden;
 }
 
 /* En src/assets/general.css */
@@ -374,6 +473,55 @@ body {
   cursor: pointer;
 }
 
+
+/* Títulos de sección (Home, Explorar) */
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.sectionTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.sectionTitleBar {
+  width: 4px;
+  height: 20px;
+  background: var(--accent);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.sectionTitleText {
+  font-family: Manrope, Inter, system-ui;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+}
+
+.pageTitle {
+  font-family: Manrope, Inter, system-ui;
+  font-weight: 900;
+  font-size: 28px;
+  letter-spacing: -1px;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.sectionRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
 
 /* Ajuste para el stack de secciones */
 .stack {
@@ -540,10 +688,10 @@ body {
 .detailBackground {
   font-size: 13px;
   line-height: 1.6;
-  color: rgba(238, 178, 170, 0.2);
+  color: var(--muted-strong);
   margin: 8px 0 0;
   font-style: italic;
-  border-left: 2px solid rgba(233, 188, 182, 0.12);
+  border-left: 2px solid rgba(233, 188, 182, 0.2);
   padding-left: 12px;
 }
 
@@ -607,9 +755,8 @@ body {
   font-weight: 700;
   color: var(--text);
   line-height: 1.3;
-  display: -webkit-box; 
-  line-clamp: 2; 
-  -webkit-line-clamp: 2;/* webkit es un prefijo de navegador, se utiliza para que los motores de renderizado basados en WebKit reconozcan propiedades */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   line-clamp: 2;
   overflow: hidden;
@@ -682,11 +829,46 @@ body {
   margin-inline: auto;
 }
 
+/* 1. Base del panel */
 .panel {
   border: 1px solid var(--border);
   background: var(--surface-overlay);
+  font-size: 13px;
+  font-weight: normal;
   border-radius: var(--radius-lg);
   padding: 16px;
+  color: #a18784; /* Color café para el texto plano */
+}
+
+/* 2. Color café SOLO para las etiquetas (Labels) */
+.panel label {
+  color: #a18784 !important;
+}
+
+/* 3. Inputs y Selects: Texto blanco para máximo contraste */
+.panel .select {
+  background-color: #2a2a2a;
+  color: #ffffff !important; 
+  border: 1px solid #444444;
+  font-size: 14px; /* Un pelín más grande ayuda al contraste visual */
+}
+
+/* 4. El Placeholder: El texto "Search titles..." */
+.panel .input::placeholder {
+  color: #b8a2a0; 
+}
+
+/* 5. Botones */
+.panel .btnPrimary {
+  background-color: #e50914;
+  color: #ffffff !important;
+  border: none;
+}
+
+.panel .btn:not(.btnPrimary) {
+  background-color: #333333;
+  color: #ffffff !important;
+  border: 1px solid #444444;
 }
 
 /* Formularios, inputs, toolbars y paginación */
