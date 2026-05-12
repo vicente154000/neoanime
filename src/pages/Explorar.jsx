@@ -92,9 +92,9 @@ export default function Explorar() {
 
   return (
     <div className="stack">
-      <div className="sectionRow">
-        <h1 className="sectionTitleText" role="heading" aria-level="1">TITULOS DESTACADOS</h1>
-        <span className="muted">busqueda + filtros</span>
+      <div>
+        <h1 className="pageTitle">EXPLORAR ANIME</h1>
+        <span className="muted" style={{ fontSize: 14 }}>busqueda + filtros</span>
       </div>
 
       <section className="panel" aria-label="Buscador de anime">
@@ -185,16 +185,15 @@ export default function Explorar() {
       </section>
 
       {resultado.status === "loading" && <p className="muted">Cargando resultados...</p>}
-      {resultado.error && <p className="error">Error al cargar resultados: {resultado.error.message}</p>}
-
+      {resultado.status === "error" && <p className="error">Error al cargar resultados: {resultado.error?.message ?? "Error desconocido"}</p>}
       {resultado.status === "success" && (
         <>
           {!resultado.data?.data || resultado.data.data.length === 0 ? (
             <p className="muted">No se encontraron resultados para tu búsqueda.</p>
           ) : (
-            <div className="gridDestacados">
+            <div className="gridCards">
               {resultado.data.data.map((anime) => (
-                <AnimeCard key={anime.mal_id} anime={anime} />
+                <AnimeCard anime={anime} variant="full" />
               ))}
             </div>
           )}
