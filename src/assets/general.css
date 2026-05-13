@@ -231,7 +231,7 @@ body {
 /* Cuadrícula para los animes en la Home */
 .gridDestacados {
   display: grid;
-  grid-template-columns: repeat(2, 1fr); /* 2 columnas en móvil */
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   gap: 16px;
   margin-top: 16px;
 }
@@ -336,14 +336,14 @@ body {
 /* En src/assets/general.css */
 .mainAnime {
   margin-top: 1rem;
-  height: 480px; /* Un poco más de altura para impacto visual */
+  height: 480px;
   border-radius: 16px;
   position: relative;
   overflow: hidden;
   display: flex;
   align-items: flex-end;
   text-decoration: none;
-  /* El background-image se quita de aquí porque ahora es dinámico */
+  background-color: var(--surface);
   background-size: cover;
   background-position: center top;
   border: 1px solid var(--border);
