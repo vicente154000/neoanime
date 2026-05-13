@@ -9,7 +9,7 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route path="/proyecto-final-kebab/" element={<Home />} />
+        <Route path="/" element={<Home />} />
         <Route path="/anime" element={<Explorar />} />
         <Route path="/anime/:id" element={<Detalles />} />
         <Route path="*" element={<Error404 />} />
