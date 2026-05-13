@@ -2,7 +2,7 @@
   "name": "kebab-anime-explorer",
   "private": true,
   "version": "1.0.0",
-  "homepage": "https://IW2526.github.io/proyecto-final-kebab/",
+  "homepage": "https://IW2526.github.io/proyecto-final-kebab",
   "type": "module",
   "scripts": {
     "dev": "vite",
